@@ -1,0 +1,26 @@
+:root{color-scheme:light;--bg:#F6F1E7;--ink:#13261D;--muted:#5d6b62;--card:#FFFDF8;--line:#E4DCCB;--soft:#EDF1E6;--acc:#1E4D3A;--accink:#F6F1E7;--acc2:#F2B33D;--acc2ink:#13261D;--pk:#1E4D3A;--deal:#B8461B;--star:#D99A1E;--hd:#1E4D3A;--hdink:#F6F1E7;--hdline:rgba(246,241,231,.16);--hdhover:rgba(246,241,231,.1);--hothd:#F2B33D;--sbbd:transparent;--r:20px;--rs:12px;--rbtn:999px;--rhero:30px;--fd:'Fraunces',Georgia,serif;--fb:'Manrope',system-ui,sans-serif;--fdw:500;--ls:-.025em;--wls:-.04em;--ease:cubic-bezier(.22,1,.36,1);--herobg2:#E3EDE4;--ldbg:#1E4D3A;--lgbg:#1E4D3A;--lgink:#F6F1E7;--lgorb:rgba(242,179,61,.16);--selbg:#13261D;--selink:#F6F1E7;--ftbg:#13261D;--ftink:#F6F1E7;--ftline:rgba(246,241,231,.14);--ftacc:#F2B33D;--p1bg:#EDE3CC;--p2bg:#1E4D3A;--gn:#2D6A47;--kpi1:#1E4D3A;--chart:#1E4D3A;--swipe:#1E4D3A;--prw:700}
+body{background:var(--bg)}
+.wm{font-style:italic;font-weight:400}
+.brand span{font-style:italic;font-weight:500;font-size:27px}
+#top .tab{color:inherit}
+#top:not(.shop) .tab.on{background:rgba(246,241,231,.14);color:#fff}
+.rolechip{background:var(--acc2);color:var(--acc2ink)}
+.hero2 .layer em,.promo h3 em{font-style:italic}
+.cd{background:#FBE7D8}
+.lf-ld{display:grid;justify-items:center;gap:6px;color:#F6F1E7;position:relative}
+.lf-breath{position:absolute;top:-40px;left:50%;width:220px;height:220px;margin-left:-110px}
+.lf-breath i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(242,179,61,.5);animation:lfb 3s ease-in-out infinite}
+.lf-breath i:nth-child(2){animation-delay:.4s;border-color:rgba(246,241,231,.25)}.lf-breath i:nth-child(3){animation-delay:.8s;border-color:rgba(246,241,231,.12)}
+@keyframes lfb{0%{transform:scale(.55);opacity:0}45%{transform:scale(1);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.lf-leaf{width:140px;height:140px;fill:none;stroke:#F2B33D;stroke-width:1.6;stroke-linecap:round;position:relative;z-index:1}
+.lf-leaf path{stroke-dasharray:1;stroke-dashoffset:1;animation:lfd 1.6s .2s var(--ease) forwards}
+.lf-leaf path+path{animation-delay:1s;animation-duration:.8s}
+.lf-leaf path:first-child{animation:lfd 1.6s .2s var(--ease) forwards,lff .8s 1.7s forwards}
+@keyframes lfd{to{stroke-dashoffset:0}}@keyframes lff{to{fill:rgba(242,179,61,.18)}}
+.lf-wm{font:italic 400 64px/1 var(--fd);letter-spacing:-.04em;margin-top:6px;opacity:0;transform:translateY(14px);animation:lfr 1s 1.3s var(--ease) forwards}
+.lf-sub{font:600 12px/1 var(--fb);letter-spacing:.3em;text-transform:uppercase;opacity:0;animation:lfr 1s 1.7s var(--ease) forwards}
+.lf-sub{color:rgba(246,241,231,.7)}
+#loader.out{transform:translateY(-100%)}
+.selband .kick{color:var(--acc2)}
+.sbar button{border-radius:0}
+@keyframes lfr{to{opacity:1;transform:none}}
