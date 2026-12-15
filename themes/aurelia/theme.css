@@ -1,0 +1,66 @@
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{color-scheme:dark;--bg:#06080f;--ink:#f3f0ea;--muted:#9aa3b6;--card:rgba(255,255,255,.055);--sheet:#0d111c;--bd:1px solid rgba(255,255,255,.11);--sh:0 24px 60px rgba(0,0,0,.45);--sh2:0 10px 30px rgba(0,0,0,.35);--r:26px;--rb:999px;--acc:#7cf0d2;--accink:#03140f;--acc2:#f5b3cf;--acc2ink:#2a0c19;--herobg:radial-gradient(120% 130% at 100% 0%,rgba(123,140,255,.32),transparent 55%),radial-gradient(90% 100% at 0% 100%,rgba(124,240,210,.2),transparent 60%),rgba(255,255,255,.035);--heroink:#f3f0ea;--topbg:rgba(6,8,15,.55);--topbd:1px solid rgba(255,255,255,.07);--tabon:rgba(255,255,255,.1);--tabonink:#fff;--hover:rgba(255,255,255,.07);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.25);--colbg:rgba(255,255,255,.03);--colbd:1px solid rgba(255,255,255,.06);--track:rgba(255,255,255,.08);--chart:#7cf0d2;--fd:'Syne',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--fdw:700;--ease:cubic-bezier(.22,1,.36,1);--swipe:#0b0f19;--focus:#7cf0d2;--lowbg:rgba(255,107,129,.15);--lowink:#ff9aac;--warnbg:rgba(255,196,107,.15);--warnink:#ffcf80;--okbg:rgba(124,240,210,.14);--okink:#7cf0d2;--lowbar:#ff7a93;--whbar:#7b8cff;--okbar:#7cf0d2;--hlbg:rgba(124,240,210,.18);--blob:radial-gradient(circle,rgba(124,240,210,.35),rgba(123,140,255,.18) 45%,transparent 70%);--truck:#7b8cff;--truck2:#7cf0d2;--kpi1:linear-gradient(135deg,rgba(124,240,210,.2),rgba(123,140,255,.16));--kick:#7cf0d2;--chipon:#f3f0ea;--chiponink:#06080f;--inbg:rgba(255,255,255,.05);--toast:#f3f0ea;--toastink:#06080f;--scrim:rgba(3,4,8,.72)}
+body{letter-spacing:-.005em}
+.layer{background:linear-gradient(100deg,#fff 0%,#7cf0d2 30%,#b9c3ff 55%,#f5b3cf 75%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s linear infinite;letter-spacing:-.03em;padding-bottom:.08em}
+@keyframes sheen{to{background-position:-250% 0}}
+.kick{letter-spacing:.02em;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.kick::before{content:'';width:22px;height:1px;background:currentColor}
+.card,.role,.who,.cartbtn,.search,.menu,.ocard{-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%)}
+.role,.pcard,.kpi,.sc{position:relative}
+.role::before,.pcard::before,.kpi::before,.sc::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a),#7cf0d2,#7b8cff,#f5b3cf,#7cf0d2);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .5s;animation:turn 4s linear infinite;pointer-events:none;z-index:2}
+.role:hover::before,.pcard:hover::before,.kpi:hover::before,.sc:hover::before{opacity:1}
+@keyframes turn{to{--a:360deg}}
+.role::after,.pcard::after,.kpi::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.09),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+.role:hover::after,.pcard:hover::after,.kpi:hover::after{opacity:1}
+.pcard:hover{box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(124,240,210,.08)}
+.pimg{background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--tint) 50%,transparent) 0,transparent 62%),rgba(255,255,255,.02)}
+.pimg svg{filter:drop-shadow(0 16px 22px rgba(0,0,0,.45))}
+.th{background:radial-gradient(circle,color-mix(in srgb,var(--tint) 45%,transparent),rgba(255,255,255,.04) 75%)}
+.pd-img{background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--tint) 45%,transparent),transparent 65%),#0a0e18}
+.tag{background:rgba(6,8,15,.6);color:#7cf0d2;border:1px solid rgba(124,240,210,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tag.new{color:#f5b3cf;border-color:rgba(245,179,207,.5);background:rgba(6,8,15,.6)}
+.add{background:linear-gradient(135deg,#7cf0d2,#7b8cff);color:#03140f;box-shadow:0 8px 24px rgba(124,240,210,.25)}
+.btn.pri{background:linear-gradient(135deg,#7cf0d2,#9fb0ff);border:0;box-shadow:0 10px 30px rgba(124,240,210,.25)}
+.btn.pri:hover:not(:disabled){box-shadow:0 14px 40px rgba(124,240,210,.4)}
+.price{background:linear-gradient(90deg,#fff,#cfd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ricon{background:linear-gradient(135deg,rgba(124,240,210,.25),rgba(123,140,255,.25));color:#fff;border:1px solid rgba(255,255,255,.15)}
+.av{background:linear-gradient(135deg,#7cf0d2,#7b8cff);color:#03140f}
+.tab.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.tab em,.cnt{background:#f5b3cf;color:#2a0c19}
+.chip.on{box-shadow:0 8px 24px rgba(255,255,255,.12)}
+.hero{border-color:rgba(255,255,255,.12)}
+.hero .ha{filter:drop-shadow(0 24px 30px rgba(0,0,0,.6))}
+.hblob{animation:breathe 7s ease-in-out infinite;border-radius:50%}
+@keyframes breathe{50%{transform:scale(1.15);opacity:.75}}
+.stat b{background:linear-gradient(135deg,#7cf0d2,#f5b3cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi .v{letter-spacing:-.03em}
+select option{background:#0d111c}
+.flyer{background:#0d111c;box-shadow:0 0 0 1px rgba(124,240,210,.4),0 0 40px rgba(124,240,210,.35)}
+.orb{position:absolute;width:52vmax;height:52vmax;border-radius:50%;filter:blur(90px);opacity:.42;mix-blend-mode:screen}
+.o1{background:#1f8f7a;top:-18vmax;left:-12vmax;animation:o1 26s ease-in-out infinite}
+.o2{background:#3b3fa8;bottom:-22vmax;right:-14vmax;animation:o2 32s ease-in-out infinite}
+.o3{background:#8a3a63;top:30%;left:40%;width:34vmax;height:34vmax;opacity:.28;animation:o3 38s ease-in-out infinite}
+@keyframes o1{50%{transform:translate(18vw,12vh) scale(1.1)}}
+@keyframes o2{50%{transform:translate(-16vw,-14vh) scale(.9)}}
+@keyframes o3{33%{transform:translate(-20vw,10vh)}66%{transform:translate(10vw,-16vh) scale(1.2)}}
+.grain{position:absolute;inset:-50%;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.spot{position:absolute;inset:0;background:radial-gradient(520px circle at var(--px,50%) var(--py,30%),rgba(124,240,210,.07),transparent 60%)}
+.lg-brand .logo{filter:drop-shadow(0 0 30px rgba(124,240,210,.35));animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 50px rgba(245,179,207,.45))}}
+.lg-brand h1{letter-spacing:.08em}
+#loader{background:#05070d}
+#loader.out{opacity:0;transform:scale(1.18);filter:blur(14px)}
+.ld2{display:grid;justify-items:center;gap:22px}
+.ld2-ring{width:min(240px,56vw)}.ld2-ring svg{width:100%;overflow:visible}
+.r0{fill:none;stroke:rgba(255,255,255,.07);stroke-width:2}
+.r1{fill:none;stroke:url(#aug);stroke-width:3;stroke-linecap:round;stroke-dasharray:541;stroke-dashoffset:541;transform:rotate(-90deg);transform-origin:100px 100px;animation:ring 1.8s .2s cubic-bezier(.65,0,.35,1) forwards;filter:drop-shadow(0 0 8px rgba(124,240,210,.7))}
+@keyframes ring{to{stroke-dashoffset:0}}
+.orbit{transform-origin:100px 100px;animation:spin 6s linear infinite,fade 1s .6s backwards}
+.ld2 .la{stroke-dasharray:80;stroke-dashoffset:80;animation:draw 1.2s .7s cubic-bezier(.65,0,.35,1) forwards}
+.ld2 .ll{transform-origin:32px 37px;animation:leaf .8s 1.6s cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes leaf{from{transform:scale(0) rotate(-40deg)}}
+.ld2-name{display:flex;gap:.06em;font:700 clamp(30px,6vw,50px)/1 var(--fd);letter-spacing:.5em;margin-right:-.5em}
+.ld2-name span{display:inline-block;background:linear-gradient(180deg,#fff,#9aa3b6);-webkit-background-clip:text;background-clip:text;color:transparent;animation:unblur 1s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(1.7s + var(--i)*80ms)}
+@keyframes unblur{from{opacity:0;filter:blur(12px);transform:translateY(14px) scale(1.4)}}
+.ld2 small{color:#9aa3b6;letter-spacing:.32em;text-transform:uppercase;font-size:11px;animation:fade 1s 2.4s backwards}
+#swipe{background:radial-gradient(circle at 50% 50%,#121a2c,#05070d 70%)}
