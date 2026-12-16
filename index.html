@@ -5,27 +5,43 @@
    once = pay one time, month = every month, year = every year, perOrder = % of each online order. */
 const PRANA_PRICES = {
   bundleDiscount: 0.10, // 10% off the one-time items when the Complete package is ticked
-  bundle: ['app', 'ai', 'pos', 'brand', 'domain', 'hosting', 'care', 'voucher'],
+  bundle: ['app', 'ai', 'voucher', 'membership', 'pos', 'supplier', 'barcode', 'delivery', 'branches', 'brand', 'domain', 'hosting', 'care'],
   groups: [
     { title: 'The Prana app', note: 'Pick one plan.', pickOne: true, items: [
-      { id: 'app', name: 'Prana app, pay once', once: 20000,
+      { id: 'app', name: 'Prana app, pay once', once: 45000,
         desc: 'Your online store for shoppers, a stock screen for your staff and a dashboard for you. Yours to keep.' },
       { id: 'appShare', name: 'Prana app, revenue share', once: 0, perOrder: 3,
         desc: 'Nothing to pay upfront. We take 3% of each online order instead.',
         fine: 'Payment gateway fees are charged separately by the payment company.' }
     ]},
-    { title: 'Grow your sales', note: 'Optional extras for shoppers.', items: [
+    { title: 'Grow your sales', note: 'Bring shoppers back more often.', items: [
       { id: 'ai', name: 'Smart AI pack', once: 20000, month: 1500,
         desc: 'Suggests products like the ones each shopper buys, builds a personal home page for them, and creates offers on slow-moving or near-expiry stock.',
         fine: 'Every shopper sees the same price for the same product. The monthly fee covers AI usage.' },
       { id: 'voucher', name: 'Loyalty vouchers', once: 5000,
-        desc: 'After each order, the shopper gets a 10% voucher for their next order with the same card. Brings people back.' },
+        desc: 'After each order, the shopper gets a 10% voucher for their next order with the same card.' },
+      { id: 'membership', name: 'Membership and referrals', once: 8000,
+        desc: 'Members earn points and perks, and shoppers get a reward when a friend they invite places a first order.' },
+      { id: 'whatsapp', name: 'WhatsApp order updates and offers', once: 6000,
+        desc: 'Order confirmations, delivery updates and offer messages on WhatsApp, sent only to shoppers who agree to receive them.',
+        fine: 'WhatsApp charges a small fee per message, billed separately.' },
       { id: 'ads', name: 'Watch ads for a discount', once: 5000,
         desc: 'Shoppers can choose to watch a few short ads to unlock ₹20 to ₹30 off their order.' }
     ]},
     { title: 'Run the store', items: [
       { id: 'pos', name: 'Billing and counter software', once: 15000,
-        desc: 'Bill customers at the counter. Sales and stock stay in step with the online store.' }
+        desc: 'Bill customers at the counter. Sales and stock stay in step with the online store.' },
+      { id: 'supplier', name: 'Suppliers and purchase orders', once: 8000,
+        desc: 'Send purchase orders to suppliers, record what arrives, and create GST invoices.' },
+      { id: 'barcode', name: 'Barcode scanning and expiry alerts', once: 6000,
+        desc: 'Staff scan items in and out with a phone, and you get alerts before stock expires.' },
+      { id: 'delivery', name: 'Home delivery and live tracking', once: 10000,
+        desc: 'Assign orders to delivery staff, and shoppers follow their order live on a map.' }
+    ]},
+    { title: 'More branches', note: 'For when Prana opens new stores or franchises.', items: [
+      { id: 'branches', name: 'Multi-branch and franchise', once: 25000,
+        qty: { label: 'Extra branches', min: 1, max: 50, start: 1, month: 1000, unit: 'extra branch' },
+        desc: 'One stock view across all branches, reports for each branch, and separate staff logins per branch.' }
     ]},
     { title: 'Brand and launch', items: [
       { id: 'brand', name: 'Brand identity', once: 12000,
@@ -35,9 +51,11 @@ const PRANA_PRICES = {
       { id: 'hosting', name: 'Cloud hosting', once: 3000, month: 1000,
         desc: 'We set up secure servers so the store stays online and fast. Monthly server cost included.' }
     ]},
-    { title: 'Care', items: [
+    { title: 'Care and growth', items: [
       { id: 'care', name: 'Maintenance and support', month: 2500,
-        desc: 'Fixes, small changes, updates and backups, with a person to call when you need help.' }
+        desc: 'Fixes, small changes, updates and backups, with a person to call when you need help.' },
+      { id: 'consult', name: 'Growth consultancy', month: 5000,
+        desc: 'Each month: offer ideas, campaign plans and a sales report showing what is selling and what is not.' }
     ]}
   ]
 };
@@ -86,6 +104,7 @@ footer{margin-top:40px;font-size:13px;color:#8a8475}
 .q-card:has(input:checked){border-color:#1E4D3A;background:#F7FAF6}.q-card input:checked~.q-tick{background:#1E4D3A;border-color:#1E4D3A;transform:scale(1.06)}.q-card input:checked~.q-tick svg{opacity:1;transform:none}
 .q-card input:focus-visible~.q-tick{outline:3px solid #F2B33D;outline-offset:3px}
 .q-card>:not(input):not(.q-tick){grid-column:2}.q-card b{font-size:17px;line-height:1.3}.q-card p{margin:0;color:#57534a;font-size:14.5px;line-height:1.5}.q-card .q-fine{font-size:12.5px;color:#8a8475}
+.q-qty{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#3f3c33;margin-top:4px}.q-qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid #1E4D3A;background:#fff;color:#1E4D3A;font:800 18px/1 Manrope,sans-serif;cursor:pointer}.q-qty button:hover{background:#1E4D3A;color:#F6F1E7}.q-qty output{min-width:22px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
 .q-price{font-weight:800;color:#1E4D3A;font-size:15px}
 .q-sum{position:sticky;top:24px;background:#13261D;color:#F6F1E7;border-radius:26px;padding:26px 26px 24px;box-shadow:0 30px 60px -30px rgba(19,38,29,.7)}
 .q-sum h3{margin:0 0 4px;font:italic 500 28px/1.1 Fraunces,serif}.q-sum>small{color:#a8b3a9;font-size:13px}
@@ -105,7 +124,7 @@ footer{margin-top:40px;font-size:13px;color:#8a8475}
 .q-bar.hide{transform:translateY(130%);opacity:0;pointer-events:none}.q-bar b{color:#F2B33D;font-variant-numeric:tabular-nums}.q-bar small{display:block;font-size:12px;color:#a8b3a9}.q-bar span:last-child{font-weight:800;font-size:14px;white-space:nowrap}
 .q-promise{font-size:15px}}
 @media print{@page{margin:14mm}body{background:#fff}main{padding:0;width:auto}main>:not(#pricing){display:none!important}
-.q{margin:0}.q-top,.q-print,.q-bar,.q-clear,.q-card:not(:has(input:checked)),.q-group:not(:has(input:checked)),.q-promise span{display:none!important}
+.q{margin:0}.q-qty button,.q-top,.q-print,.q-bar,.q-clear,.q-card:not(:has(input:checked)),.q-group:not(:has(input:checked)),.q-promise span{display:none!important}
 .q-date{display:block;color:#57534a;margin:0 0 14px}.q-promise{box-shadow:none;border:1.5px solid #13261D;background:#fff}
 .q-wrap{display:block}.q-items{grid-template-columns:1fr 1fr}.q-card{box-shadow:none;border:1px solid #ccc!important;background:#fff!important;break-inside:avoid;transform:none!important}
 .q-sum{position:static;background:#fff;color:#16160f;border:1.5px solid #13261D;box-shadow:none;margin-top:18px;break-inside:avoid}.q-sum>small,.q-tot small,.q-note,.q-lines li span:last-child,.q-extra,.q-year{color:#333}.q-tot strong,.q-lines .q-off span:last-child{color:#13261D}.q-tot div{background:#f3f1ea}.q-lines{border-color:#ccc}
@@ -129,7 +148,7 @@ footer{margin-top:40px;font-size:13px;color:#8a8475}
 <section class="how"><div><b>Shopper</b>Browse deals and categories, filter the full range, open a product, add to cart, apply FRESH10 and check out.</div><div><b>Employee</b>Receive deliveries into the warehouse, move stock to the shelves, then pick, pack and dispatch the orders.</div><div><b>Admin</b>Track sales, stock and expiry, change prices and see the whole team.</div></section>
 <section class="q" id="pricing"><h2>Build your package</h2><p>Tick what you need and the price updates as you go. Start with the app, then add only the extras that suit your store. Everything here can be added later too.</p>
 <p class="q-date" id="qDate"></p>
-<div class="q-promise"><span>₹</span>Got a lower quote from another developer? We’ll go 30% below it.</div>
+<div class="q-promise"><span>₹</span>Got a lower quote from another developer? We’ll quote 30% below it.</div>
 <div class="q-wrap"><div><div class="q-top"><button class="q-btn q-pack" id="qPack" type="button">Tick the complete package<small id="qPackOff"></small></button><button class="q-btn q-clear" id="qClear" type="button">Clear all</button></div><div id="qGroups"></div></div>
 <aside class="q-sum" id="qSum" aria-live="polite"><h3>Your quote</h3><small>Prices in Indian rupees</small><ul class="q-lines" id="qLines"></ul>
 <div class="q-tot"><div><small>Pay once</small><strong id="qOnce">₹0</strong></div><div><small>Every month</small><strong id="qMonth">₹0</strong></div></div>
@@ -142,20 +161,22 @@ footer{margin-top:40px;font-size:13px;color:#8a8475}
 <script>
 (()=>{const P=PRANA_PRICES,$=id=>document.getElementById(id),inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const all={},sel=new Set(['app']),pick=P.groups.flatMap(g=>g.pickOne?g.items.map(i=>i.id):[]);
-const priceText=i=>{const p=[];if(i.once)p.push(inr(i.once)+' once');if(i.month)p.push(inr(i.month)+' a month');if(i.year)p.push(inr(i.year)+' a year');if(i.perOrder)p.push(i.perOrder+'% per online order');if(!i.once&&i.perOrder)p.unshift('₹0 upfront');return p.join(' + ')};
+const qty={};const mOf=i=>(i.month||0)+(i.qty?i.qty.month*qty[i.id]:0);
+const priceText=(i,sum)=>{const p=[];if(i.once)p.push(inr(i.once)+' once');if(i.month)p.push(inr(i.month)+' a month');if(i.qty)p.push(sum?inr(i.qty.month*qty[i.id])+' a month':inr(i.qty.month)+' a month per '+i.qty.unit);if(i.year)p.push(inr(i.year)+' a year');if(i.perOrder)p.push(i.perOrder+'% per online order');if(!i.once&&i.perOrder)p.unshift('₹0 upfront');return p.join(' + ')};
 const tick='<svg viewBox="0 0 16 16" fill="none" stroke="#F6F1E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
-$('qGroups').innerHTML=P.groups.map(g=>`<div class="q-group"><h3>${g.title}${g.note?`<i>${g.note}</i>`:''}</h3><div class="q-items">${g.items.map(i=>{all[i.id]=i;return `<label class="q-card${g.pickOne?' pick':''}"><input type="checkbox" value="${i.id}"><span class="q-tick">${tick}</span><b>${i.name}</b><span class="q-price">${priceText(i)}</span><p>${i.desc}</p>${i.fine?`<p class="q-fine">${i.fine}</p>`:''}</label>`}).join('')}</div></div>`).join('');
+$('qGroups').innerHTML=P.groups.map(g=>`<div class="q-group"><h3>${g.title}${g.note?`<i>${g.note}</i>`:''}</h3><div class="q-items">${g.items.map(i=>{all[i.id]=i;return `<label class="q-card${g.pickOne?' pick':''}"><input type="checkbox" value="${i.id}"><span class="q-tick">${tick}</span><b>${i.name}</b><span class="q-price">${priceText(i)}</span><p>${i.desc}</p>${i.fine?`<p class="q-fine">${i.fine}</p>`:''}${i.qty?`<span class="q-qty" data-id="${i.id}">${i.qty.label}<button type="button" data-d="-1" aria-label="Fewer">−</button><output>${qty[i.id]=i.qty.start}</output><button type="button" data-d="1" aria-label="More">+</button></span>`:''}</label>`}).join('')}</div></div>`).join('');
 const boxes=[...document.querySelectorAll('#qGroups input')];
 const tween=(el,to)=>{const from=el._v||0;el._v=to;if(from===to){el.textContent=inr(to);return}let t0=null;const d=600;cancelAnimationFrame(el._r);const step=t=>{if(t0===null)t0=t;const k=Math.max(0,Math.min(1,(t-t0)/d)),e=1-Math.pow(1-k,3);el.textContent=inr(from+(to-from)*e);if(k<1)el._r=requestAnimationFrame(step)};el._r=requestAnimationFrame(step)};
 const bundleOn=()=>sel.has('app')||sel.has('appShare')?P.bundle.filter(id=>id!=='app').every(id=>sel.has(id)):false;
 function render(){boxes.forEach(b=>b.checked=sel.has(b.value));let once=0,month=0,year=0,per=0;const lines=[];
-for(const g of P.groups)for(const i of g.items)if(sel.has(i.id)){once+=i.once||0;month+=i.month||0;year+=i.year||0;per+=i.perOrder||0;lines.push(`<li><span>${i.name}</span><span>${priceText(i)}</span></li>`)}
+for(const g of P.groups)for(const i of g.items)if(sel.has(i.id)){once+=i.once||0;month+=mOf(i);year+=i.year||0;per+=i.perOrder||0;lines.push(`<li><span>${i.name}${i.qty?` (${qty[i.id]} ${i.qty.unit}${qty[i.id]>1?'es':''})`:''}</span><span>${priceText(i,1)}</span></li>`)}
 let off=0;if(bundleOn()&&once){off=Math.round(once*P.bundleDiscount);once-=off;lines.push(`<li class="q-off"><span>Complete package discount (${P.bundleDiscount*100}% off one-time)</span><span>−${inr(off)}</span></li>`)}
 $('qLines').innerHTML=lines.join('')||'<li class="q-empty">Tick an option to start your quote.</li>';
 tween($('qOnce'),once);tween($('qMonth'),month);tween($('qYear'),once+month*12+year);tween($('qBarOnce'),once);tween($('qBarMonth'),month);
 $('qExtra').innerHTML=(year?`<div>Plus ${inr(year)} every year for the domain</div>`:'')+(per?`<div>Plus ${per}% of each online order</div>`:'');
 const full=P.bundle.reduce((s,id)=>s+(all[id].once||0),0);$('qPackOff').textContent=`· save ${inr(full*P.bundleDiscount)}`}
 boxes.forEach(b=>b.addEventListener('change',()=>{const id=b.value;if(b.checked){sel.add(id);if(pick.includes(id))pick.forEach(o=>o!==id&&sel.delete(o))}else sel.delete(id);render()}));
+document.querySelectorAll('.q-qty button').forEach(btn=>btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const w=btn.parentNode,id=w.dataset.id,q=all[id].qty;qty[id]=Math.max(q.min,Math.min(q.max,qty[id]+ +btn.dataset.d));w.querySelector('output').textContent=qty[id];sel.add(id);render()}));
 $('qPack').onclick=()=>{const keepShare=sel.has('appShare');P.bundle.forEach(id=>sel.add(id));if(keepShare)sel.delete('app');render()};
 $('qClear').onclick=()=>{sel.clear();render()};
 $('qDate').textContent='Quote prepared on '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
