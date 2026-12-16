@@ -1,4 +1,47 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prana · brand and app prototypes</title>
+<script>
+/* ============ PRICE LIST ============
+   Edit prices here. All amounts are in Indian rupees.
+   once = pay one time, month = every month, year = every year, perOrder = % of each online order. */
+const PRANA_PRICES = {
+  bundleDiscount: 0.10, // 10% off the one-time items when the Complete package is ticked
+  bundle: ['app', 'ai', 'pos', 'brand', 'domain', 'hosting', 'care', 'voucher'],
+  groups: [
+    { title: 'The Prana app', note: 'Pick one plan.', pickOne: true, items: [
+      { id: 'app', name: 'Prana app, pay once', once: 20000,
+        desc: 'Your online store for shoppers, a stock screen for your staff and a dashboard for you. Yours to keep.' },
+      { id: 'appShare', name: 'Prana app, revenue share', once: 0, perOrder: 3,
+        desc: 'Nothing to pay upfront. We take 3% of each online order instead.',
+        fine: 'Payment gateway fees are charged separately by the payment company.' }
+    ]},
+    { title: 'Grow your sales', note: 'Optional extras for shoppers.', items: [
+      { id: 'ai', name: 'Smart AI pack', once: 20000, month: 1500,
+        desc: 'Suggests products like the ones each shopper buys, builds a personal home page for them, and creates offers on slow-moving or near-expiry stock.',
+        fine: 'Every shopper sees the same price for the same product. The monthly fee covers AI usage.' },
+      { id: 'voucher', name: 'Loyalty vouchers', once: 5000,
+        desc: 'After each order, the shopper gets a 10% voucher for their next order with the same card. Brings people back.' },
+      { id: 'ads', name: 'Watch ads for a discount', once: 5000,
+        desc: 'Shoppers can choose to watch a few short ads to unlock ₹20 to ₹30 off their order.' }
+    ]},
+    { title: 'Run the store', items: [
+      { id: 'pos', name: 'Billing and counter software', once: 15000,
+        desc: 'Bill customers at the counter. Sales and stock stay in step with the online store.' }
+    ]},
+    { title: 'Brand and launch', items: [
+      { id: 'brand', name: 'Brand identity', once: 12000,
+        desc: 'Logo, colours and a short brand guide for signboards, bags and social media.' },
+      { id: 'domain', name: 'Domain name', year: 1000,
+        desc: 'Your own web address, like yourstore.in. Renewed every year.' },
+      { id: 'hosting', name: 'Cloud hosting', once: 3000, month: 1000,
+        desc: 'We set up secure servers so the store stays online and fast. Monthly server cost included.' }
+    ]},
+    { title: 'Care', items: [
+      { id: 'care', name: 'Maintenance and support', month: 2500,
+        desc: 'Fixes, small changes, updates and backups, with a person to call when you need help.' }
+    ]}
+  ]
+};
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=Instrument+Serif&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -28,8 +71,47 @@ em{font-style:normal;font-weight:800;margin-top:auto;color:var(--a)}
 .r1{margin-top:56px}.r1 h2{font:italic 500 40px/1 Fraunces,serif;letter-spacing:-.03em;margin:0 0 6px}.r1>p{color:#57534a;margin:0 0 22px}.art.sm{aspect-ratio:16/9}.art.sm .wm{font-family:Manrope,sans-serif;font-size:clamp(28px,3vw,40px)}.r1 em{color:#16160f}
 footer{margin-top:40px;font-size:13px;color:#8a8475}
 @media(max-width:900px){.g,.how{grid-template-columns:1fr}}
+.q{margin-top:80px;scroll-margin-top:24px}.q>h2{font:italic 500 clamp(40px,5vw,56px)/1 Fraunces,serif;letter-spacing:-.03em;margin:0 0 8px}.q>p{color:#57534a;margin:0 0 20px;max-width:64ch;font-size:17px}
+.q-promise{display:flex;align-items:center;gap:14px;background:#F2B33D;color:#13261D;border-radius:20px;padding:16px 22px;margin:0 0 30px;font-weight:800;font-size:17px;box-shadow:0 18px 40px -26px rgba(120,80,0,.6)}.q-promise span{flex:none;width:40px;height:40px;border-radius:50%;background:#13261D;color:#F2B33D;display:grid;place-items:center;font-size:20px}
+.q-wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start}
+.q-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.q-btn{font:800 15px Manrope,sans-serif;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s}.q-btn:hover{transform:translateY(-2px)}.q-btn:focus-visible{outline:3px solid #F2B33D;outline-offset:3px}
+.q-pack{background:#1E4D3A;color:#F6F1E7}.q-pack small{font-weight:600;opacity:.8;margin-left:6px}.q-clear{background:transparent;color:#57534a;padding:13px 6px;text-decoration:underline}
+.q-group{margin-bottom:28px}.q-group h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7a7466;margin:0 0 12px;font-weight:800}.q-group h3 i{font-style:normal;letter-spacing:0;text-transform:none;font-weight:600;margin-left:8px;color:#8a8475}
+.q-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.q-card{position:relative;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;background:#fff;border-radius:20px;padding:18px 20px;cursor:pointer;border:2px solid transparent;box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 32px -22px rgba(0,0,0,.3);transition:border-color .3s,background .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+.q-card:hover{transform:translateY(-3px)}.q-card input{position:absolute;opacity:0;pointer-events:none}
+.q-tick{grid-row:span 3;width:26px;height:26px;border-radius:8px;border:2px solid #cfc9ba;display:grid;place-items:center;margin-top:1px;transition:background .25s,border-color .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}.q-tick svg{width:15px;opacity:0;transform:scale(.4);transition:.3s cubic-bezier(.34,1.56,.64,1)}
+.q-card.pick .q-tick{border-radius:50%}
+.q-card:has(input:checked){border-color:#1E4D3A;background:#F7FAF6}.q-card input:checked~.q-tick{background:#1E4D3A;border-color:#1E4D3A;transform:scale(1.06)}.q-card input:checked~.q-tick svg{opacity:1;transform:none}
+.q-card input:focus-visible~.q-tick{outline:3px solid #F2B33D;outline-offset:3px}
+.q-card b{font-size:17px;line-height:1.3}.q-card p{margin:0;color:#57534a;font-size:14.5px;line-height:1.5}.q-card .q-fine{font-size:12.5px;color:#8a8475}
+.q-price{font-weight:800;color:#1E4D3A;font-size:15px}
+.q-sum{position:sticky;top:24px;background:#13261D;color:#F6F1E7;border-radius:26px;padding:26px 26px 24px;box-shadow:0 30px 60px -30px rgba(19,38,29,.7)}
+.q-sum h3{margin:0 0 4px;font:italic 500 28px/1.1 Fraunces,serif}.q-sum>small{color:#a8b3a9;font-size:13px}
+.q-lines{list-style:none;margin:16px 0;padding:14px 0;border-top:1px solid rgba(246,241,231,.15);border-bottom:1px solid rgba(246,241,231,.15);display:grid;gap:9px;font-size:14px;min-height:40px}
+.q-lines li{display:flex;justify-content:space-between;gap:12px;animation:qin .45s cubic-bezier(.22,1,.36,1)}.q-lines li span:last-child{text-align:right;white-space:nowrap;color:#dfe5dc}.q-lines .q-off span:last-child{color:#F2B33D}.q-lines .q-empty{color:#a8b3a9}
+@keyframes qin{from{opacity:0;transform:translateX(-8px)}}
+.q-tot{display:grid;grid-template-columns:1fr 1fr;gap:12px}.q-tot div{background:rgba(246,241,231,.07);border-radius:16px;padding:12px 14px}.q-tot small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8b3a9;font-weight:800}
+.q-tot strong{display:block;font:italic 500 30px/1.15 Fraunces,serif;color:#F2B33D;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.q-extra{margin:12px 0 0;font-size:13.5px;color:#dfe5dc;display:grid;gap:4px}.q-extra:empty{display:none}
+.q-year{margin-top:14px;font-size:14px;display:flex;justify-content:space-between;gap:10px;color:#dfe5dc}.q-year b{color:#F6F1E7;font-variant-numeric:tabular-nums}
+.q-print{width:100%;margin-top:18px;background:#F2B33D;color:#13261D}
+.q-note{margin:12px 0 0;font-size:12px;color:#a8b3a9}
+.q-bar{display:none}
+.q-date{display:none}
+@media(max-width:900px){.q-wrap{grid-template-columns:1fr}.q-items{grid-template-columns:1fr}.q-sum{position:static}
+.q-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#13261D;color:#F6F1E7;border-radius:18px;padding:12px 16px;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .4s;text-decoration:none}
+.q-bar.hide{transform:translateY(130%);opacity:0;pointer-events:none}.q-bar b{color:#F2B33D;font-variant-numeric:tabular-nums}.q-bar small{display:block;font-size:12px;color:#a8b3a9}.q-bar span:last-child{font-weight:800;font-size:14px;white-space:nowrap}
+.q-promise{font-size:15px}}
+@media print{@page{margin:14mm}body{background:#fff}main{padding:0;width:auto}main>:not(#pricing){display:none!important}
+.q{margin:0}.q-top,.q-print,.q-bar,.q-clear,.q-card:not(:has(input:checked)),.q-group:not(:has(input:checked)),.q-promise span{display:none!important}
+.q-date{display:block;color:#57534a;margin:0 0 14px}.q-promise{box-shadow:none;border:1.5px solid #13261D;background:#fff}
+.q-wrap{display:block}.q-items{grid-template-columns:1fr 1fr}.q-card{box-shadow:none;border:1px solid #ccc!important;background:#fff!important;break-inside:avoid;transform:none!important}
+.q-sum{position:static;background:#fff;color:#16160f;border:1.5px solid #13261D;box-shadow:none;margin-top:18px;break-inside:avoid}.q-sum>small,.q-tot small,.q-note,.q-lines li span:last-child,.q-extra,.q-year{color:#333}.q-tot strong,.q-lines .q-off span:last-child{color:#13261D}.q-tot div{background:#f3f1ea}.q-lines{border-color:#ccc}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}}
 </style></head><body><main>
-<header><small>Brand and app prototypes · Bangalore</small><h1>prana</h1><p>Three brand directions for a premium neighbourhood supermarket, each shown as a working online store. Fresh, natural and premium, with simple design and everyday prices. Open any direction, then use Log out at the top to switch between Shopper, Employee and Admin.</p></header>
+<header><small>Brand and app prototypes · Bangalore</small><h1>prana</h1><p>Three brand directions for a premium neighbourhood supermarket, each shown as a working online store. Fresh, natural and premium, with simple design and everyday prices. Open any direction, then use Log out at the top to switch between Shopper, Employee and Admin. <a href="#pricing" style="color:#1E4D3A;font-weight:800">See pricing and build your package ↓</a></p></header>
 <section class="g"><a class="c" href="prototypes/leaf/" style="--a:#1E4D3A;--b:#F2B33D;--p:#F6F1E7;--i:#13261D;--d:0">
 <div class="art"><span class="wm" style="font-family:'Fraunces',serif;font-weight:500;font-style:italic">prana</span><i></i><i></i></div>
 <div class="tx"><small>Direction 1</small><b>Prana Leaf</b><p>Curry-leaf green, turmeric and rice paper. Calm, natural and quietly premium: the neighbourhood store that feels like a garden.</p><ul><li style="background:#1E4D3A"></li><li style="background:#F2B33D"></li><li style="background:#F6F1E7"></li><li style="background:#13261D"></li></ul><em>Open the prototype →</em></div></a><a class="c" href="prototypes/clay/" style="--a:#C4532F;--b:#6F8F72;--p:#F3EDE3;--i:#2A1D17;--d:1">
@@ -45,5 +127,41 @@ footer{margin-top:40px;font-size:13px;color:#8a8475}
 <div class="art sm"><span class="wm" style="font-weight:800">Pinky Fresh</span><i></i><i></i></div>
 <div class="tx"><small>Round 1</small><b>Pinky Fresh</b><p>Hot pink and lime, loud and playful.</p><ul><li style="background:#ff2e7e"></li><li style="background:#c6ff3d"></li><li style="background:#1b0a2a"></li><li style="background:#ffffff"></li></ul><em>Open the prototype →</em></div></a></div></section>
 <section class="how"><div><b>Shopper</b>Browse deals and categories, filter the full range, open a product, add to cart, apply FRESH10 and check out.</div><div><b>Employee</b>Receive deliveries into the warehouse, move stock to the shelves, then pick, pack and dispatch the orders.</div><div><b>Admin</b>Track sales, stock and expiry, change prices and see the whole team.</div></section>
+<section class="q" id="pricing"><h2>Build your package</h2><p>Tick what you need and the price updates as you go. Start with the app, then add only the extras that suit your store. Everything here can be added later too.</p>
+<p class="q-date" id="qDate"></p>
+<div class="q-promise"><span>₹</span>Got a lower quote from another developer? We’ll go 30% below it.</div>
+<div class="q-wrap"><div><div class="q-top"><button class="q-btn q-pack" id="qPack" type="button">Tick the complete package<small id="qPackOff"></small></button><button class="q-btn q-clear" id="qClear" type="button">Clear all</button></div><div id="qGroups"></div></div>
+<aside class="q-sum" id="qSum" aria-live="polite"><h3>Your quote</h3><small>Prices in Indian rupees</small><ul class="q-lines" id="qLines"></ul>
+<div class="q-tot"><div><small>Pay once</small><strong id="qOnce">₹0</strong></div><div><small>Every month</small><strong id="qMonth">₹0</strong></div></div>
+<div class="q-extra" id="qExtra"></div>
+<div class="q-year"><span>Your first year, all in</span><b id="qYear">₹0</b></div>
+<button class="q-btn q-print" type="button" onclick="window.print()">Print or save this quote</button>
+<p class="q-note">“First year” adds the one-time cost, 12 months of monthly fees and yearly fees. It doesn’t include the 3% on orders.</p></aside></div>
+<a class="q-bar hide" id="qBar" href="#qSum"><span><small>Pay once · Every month</small><b id="qBarOnce">₹0</b> · <b id="qBarMonth">₹0</b></span><span>See quote ↓</span></a>
+</section>
+<script>
+(()=>{const P=PRANA_PRICES,$=id=>document.getElementById(id),inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const all={},sel=new Set(['app']),pick=P.groups.flatMap(g=>g.pickOne?g.items.map(i=>i.id):[]);
+const priceText=i=>{const p=[];if(i.once)p.push(inr(i.once)+' once');if(i.month)p.push(inr(i.month)+' a month');if(i.year)p.push(inr(i.year)+' a year');if(i.perOrder)p.push(i.perOrder+'% per online order');if(!i.once&&i.perOrder)p.unshift('₹0 upfront');return p.join(' + ')};
+const tick='<svg viewBox="0 0 16 16" fill="none" stroke="#F6F1E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+$('qGroups').innerHTML=P.groups.map(g=>`<div class="q-group"><h3>${g.title}${g.note?`<i>${g.note}</i>`:''}</h3><div class="q-items">${g.items.map(i=>{all[i.id]=i;return `<label class="q-card${g.pickOne?' pick':''}"><input type="checkbox" value="${i.id}"><span class="q-tick">${tick}</span><b>${i.name}</b><span class="q-price">${priceText(i)}</span><p>${i.desc}</p>${i.fine?`<p class="q-fine">${i.fine}</p>`:''}</label>`}).join('')}</div></div>`).join('');
+const boxes=[...document.querySelectorAll('#qGroups input')];
+const tween=(el,to)=>{const from=el._v||0;el._v=to;if(from===to){el.textContent=inr(to);return}const t0=performance.now(),d=600;cancelAnimationFrame(el._r);const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=inr(from+(to-from)*e);if(k<1)el._r=requestAnimationFrame(step)};el._r=requestAnimationFrame(step)};
+const bundleOn=()=>sel.has('app')||sel.has('appShare')?P.bundle.filter(id=>id!=='app').every(id=>sel.has(id)):false;
+function render(){boxes.forEach(b=>b.checked=sel.has(b.value));let once=0,month=0,year=0,per=0;const lines=[];
+for(const g of P.groups)for(const i of g.items)if(sel.has(i.id)){once+=i.once||0;month+=i.month||0;year+=i.year||0;per+=i.perOrder||0;lines.push(`<li><span>${i.name}</span><span>${priceText(i)}</span></li>`)}
+let off=0;if(bundleOn()&&once){off=Math.round(once*P.bundleDiscount);once-=off;lines.push(`<li class="q-off"><span>Complete package discount (${P.bundleDiscount*100}% off one-time)</span><span>−${inr(off)}</span></li>`)}
+$('qLines').innerHTML=lines.join('')||'<li class="q-empty">Tick an option to start your quote.</li>';
+tween($('qOnce'),once);tween($('qMonth'),month);tween($('qYear'),once+month*12+year);tween($('qBarOnce'),once);tween($('qBarMonth'),month);
+$('qExtra').innerHTML=(year?`<div>Plus ${inr(year)} every year for the domain</div>`:'')+(per?`<div>Plus ${per}% of each online order</div>`:'');
+const full=P.bundle.reduce((s,id)=>s+(all[id].once||0),0);$('qPackOff').textContent=`· save ${inr(full*P.bundleDiscount)}`}
+boxes.forEach(b=>b.addEventListener('change',()=>{const id=b.value;if(b.checked){sel.add(id);if(pick.includes(id))pick.forEach(o=>o!==id&&sel.delete(o))}else sel.delete(id);render()}));
+$('qPack').onclick=()=>{const keepShare=sel.has('appShare');P.bundle.forEach(id=>sel.add(id));if(keepShare)sel.delete('app');render()};
+$('qClear').onclick=()=>{sel.clear();render()};
+$('qDate').textContent='Quote prepared on '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+const bar=$('qBar'),sec=$('pricing'),sum=$('qSum');let inSec=false,sumVis=false;const upd=()=>bar.classList.toggle('hide',!inSec||sumVis);
+new IntersectionObserver(e=>{inSec=e[0].isIntersecting;upd()}).observe(sec);new IntersectionObserver(e=>{sumVis=e[0].isIntersecting;upd()},{threshold:.25}).observe(sum);
+render()})();
+</script>
 <footer>Front-end demo for presentation. Data is kept in your own browser, and each prototype has a reset in the account menu.</footer>
 </main></body></html>
