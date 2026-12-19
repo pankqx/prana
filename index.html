@@ -1,65 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prana · brand and app prototypes</title>
-<script>
-/* ============ PRICE LIST ============
-   Edit prices here. All amounts are in Indian rupees.
-   once = pay one time, month = every month, year = every year, perOrder = % of each online order. */
-const PRANA_PRICES = {
-  bundleDiscount: 0.10, // 10% off the one-time items when the Complete package is ticked
-  bundle: ['app', 'ai', 'voucher', 'membership', 'pos', 'supplier', 'barcode', 'delivery', 'branches', 'brand', 'domain', 'hosting', 'care'],
-  groups: [
-    { title: 'The Prana app', note: 'Pick one plan.', pickOne: true, items: [
-      { id: 'app', name: 'Prana app, pay once', once: 45000,
-        desc: 'Your online store for shoppers, a stock screen for your staff and a dashboard for you. Yours to keep.' },
-      { id: 'appShare', name: 'Prana app, revenue share', once: 0, perOrder: 3,
-        desc: 'Nothing to pay upfront. We take 3% of each online order instead.',
-        fine: 'Payment gateway fees are charged separately by the payment company.' }
-    ]},
-    { title: 'Grow your sales', note: 'Bring shoppers back more often.', items: [
-      { id: 'ai', name: 'Smart AI pack', once: 20000, month: 1500,
-        desc: 'Suggests products like the ones each shopper buys, builds a personal home page for them, and creates offers on slow-moving or near-expiry stock.',
-        fine: 'Every shopper sees the same price for the same product. The monthly fee covers AI usage.' },
-      { id: 'voucher', name: 'Loyalty vouchers', once: 5000,
-        desc: 'After each order, the shopper gets a 10% voucher for their next order with the same card.' },
-      { id: 'membership', name: 'Membership and referrals', once: 8000,
-        desc: 'Members earn points and perks, and shoppers get a reward when a friend they invite places a first order.' },
-      { id: 'whatsapp', name: 'WhatsApp order updates and offers', once: 6000,
-        desc: 'Order confirmations, delivery updates and offer messages on WhatsApp, sent only to shoppers who agree to receive them.',
-        fine: 'WhatsApp charges a small fee per message, billed separately.' },
-      { id: 'ads', name: 'Watch ads for a discount', once: 5000,
-        desc: 'Shoppers can choose to watch a few short ads to unlock ₹20 to ₹30 off their order.' }
-    ]},
-    { title: 'Run the store', items: [
-      { id: 'pos', name: 'Billing and counter software', once: 15000,
-        desc: 'Bill customers at the counter. Sales and stock stay in step with the online store.' },
-      { id: 'supplier', name: 'Suppliers and purchase orders', once: 8000,
-        desc: 'Send purchase orders to suppliers, record what arrives, and create GST invoices.' },
-      { id: 'barcode', name: 'Barcode scanning and expiry alerts', once: 6000,
-        desc: 'Staff scan items in and out with a phone, and you get alerts before stock expires.' },
-      { id: 'delivery', name: 'Home delivery and live tracking', once: 10000,
-        desc: 'Assign orders to delivery staff, and shoppers follow their order live on a map.' }
-    ]},
-    { title: 'More branches', note: 'For when Prana opens new stores or franchises.', items: [
-      { id: 'branches', name: 'Multi-branch and franchise', once: 25000,
-        qty: { label: 'Extra branches', min: 1, max: 50, start: 1, month: 1000, unit: 'extra branch' },
-        desc: 'One stock view across all branches, reports for each branch, and separate staff logins per branch.' }
-    ]},
-    { title: 'Brand and launch', items: [
-      { id: 'brand', name: 'Brand identity', once: 12000,
-        desc: 'Logo, colours and a short brand guide for signboards, bags and social media.' },
-      { id: 'domain', name: 'Domain name', year: 1000,
-        desc: 'Your own web address, like yourstore.in. Renewed every year.' },
-      { id: 'hosting', name: 'Cloud hosting', once: 3000, month: 1000,
-        desc: 'We set up secure servers so the store stays online and fast. Monthly server cost included.' }
-    ]},
-    { title: 'Care and growth', items: [
-      { id: 'care', name: 'Maintenance and support', month: 2500,
-        desc: 'Fixes, small changes, updates and backups, with a person to call when you need help.' },
-      { id: 'consult', name: 'Growth consultancy', month: 5000,
-        desc: 'Each month: offer ideas, campaign plans and a sales report showing what is selling and what is not.' }
-    ]}
-  ]
-};
-</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=Instrument+Serif&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -89,48 +29,41 @@ em{font-style:normal;font-weight:800;margin-top:auto;color:var(--a)}
 .r1{margin-top:56px}.r1 h2{font:italic 500 40px/1 Fraunces,serif;letter-spacing:-.03em;margin:0 0 6px}.r1>p{color:#57534a;margin:0 0 22px}.art.sm{aspect-ratio:16/9}.art.sm .wm{font-family:Manrope,sans-serif;font-size:clamp(28px,3vw,40px)}.r1 em{color:#16160f}
 footer{margin-top:40px;font-size:13px;color:#8a8475}
 @media(max-width:900px){.g,.how{grid-template-columns:1fr}}
-.q{margin-top:80px;scroll-margin-top:24px}.q>h2{font:italic 500 clamp(40px,5vw,56px)/1 Fraunces,serif;letter-spacing:-.03em;margin:0 0 8px}.q>p{color:#57534a;margin:0 0 20px;max-width:64ch;font-size:17px}
-.q-promise{display:flex;align-items:center;gap:14px;background:#F2B33D;color:#13261D;border-radius:20px;padding:16px 22px;margin:0 0 30px;font-weight:800;font-size:17px;box-shadow:0 18px 40px -26px rgba(120,80,0,.6)}.q-promise span{flex:none;width:40px;height:40px;border-radius:50%;background:#13261D;color:#F2B33D;display:grid;place-items:center;font-size:20px}
-.q-wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start}
-.q-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
-.q-btn{font:800 15px Manrope,sans-serif;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s}.q-btn:hover{transform:translateY(-2px)}.q-btn:focus-visible{outline:3px solid #F2B33D;outline-offset:3px}
-.q-pack{background:#1E4D3A;color:#F6F1E7}.q-pack small{font-weight:600;opacity:.8;margin-left:6px}.q-clear{background:transparent;color:#57534a;padding:13px 6px;text-decoration:underline}
-.q-group{margin-bottom:28px}.q-group h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7a7466;margin:0 0 12px;font-weight:800}.q-group h3 i{font-style:normal;letter-spacing:0;text-transform:none;font-weight:600;margin-left:8px;color:#8a8475}
-.q-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.q-card{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr);align-content:start;gap:6px 14px;background:#fff;border-radius:20px;padding:18px 20px;cursor:pointer;border:2px solid transparent;box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 32px -22px rgba(0,0,0,.3);transition:border-color .3s,background .3s,transform .4s cubic-bezier(.22,1,.36,1)}
-.q-card:hover{transform:translateY(-3px)}.q-card input{position:absolute;opacity:0;pointer-events:none}
-.q-tick{grid-column:1;grid-row:1/span 2;width:26px;height:26px;border-radius:8px;border:2px solid #cfc9ba;display:grid;place-items:center;margin-top:1px;transition:background .25s,border-color .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}.q-tick svg{width:15px;opacity:0;transform:scale(.4);transition:.3s cubic-bezier(.34,1.56,.64,1)}
-.q-card.pick .q-tick{border-radius:50%}
-.q-card:has(input:checked){border-color:#1E4D3A;background:#F7FAF6}.q-card input:checked~.q-tick{background:#1E4D3A;border-color:#1E4D3A;transform:scale(1.06)}.q-card input:checked~.q-tick svg{opacity:1;transform:none}
-.q-card input:focus-visible~.q-tick{outline:3px solid #F2B33D;outline-offset:3px}
-.q-card>:not(input):not(.q-tick){grid-column:2}.q-card b{font-size:17px;line-height:1.3}.q-card p{margin:0;color:#57534a;font-size:14.5px;line-height:1.5}.q-card .q-fine{font-size:12.5px;color:#8a8475}
-.q-qty{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#3f3c33;margin-top:4px}.q-qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid #1E4D3A;background:#fff;color:#1E4D3A;font:800 18px/1 Manrope,sans-serif;cursor:pointer}.q-qty button:hover{background:#1E4D3A;color:#F6F1E7}.q-qty output{min-width:22px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
-.q-price{font-weight:800;color:#1E4D3A;font-size:15px}
-.q-sum{position:sticky;top:24px;background:#13261D;color:#F6F1E7;border-radius:26px;padding:26px 26px 24px;box-shadow:0 30px 60px -30px rgba(19,38,29,.7)}
-.q-sum h3{margin:0 0 4px;font:italic 500 28px/1.1 Fraunces,serif}.q-sum>small{color:#a8b3a9;font-size:13px}
-.q-lines{list-style:none;margin:16px 0;padding:14px 0;border-top:1px solid rgba(246,241,231,.15);border-bottom:1px solid rgba(246,241,231,.15);display:grid;gap:9px;font-size:14px;min-height:40px}
-.q-lines li{width:auto;height:auto;border-radius:0;box-shadow:none;display:flex;justify-content:space-between;gap:12px;animation:qin .45s cubic-bezier(.22,1,.36,1)}.q-lines li span:last-child{text-align:right;white-space:nowrap;color:#dfe5dc}.q-lines .q-off span:last-child{color:#F2B33D}.q-lines .q-empty{color:#a8b3a9}
-@keyframes qin{from{opacity:0;transform:translateX(-8px)}}
-.q-tot{display:grid;grid-template-columns:1fr 1fr;gap:12px}.q-tot div{background:rgba(246,241,231,.07);border-radius:16px;padding:12px 14px}.q-tot small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8b3a9;font-weight:800}
-.q-tot strong{display:block;font:italic 500 30px/1.15 Fraunces,serif;color:#F2B33D;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.q-extra{margin:12px 0 0;font-size:13.5px;color:#dfe5dc;display:grid;gap:4px}.q-extra:empty{display:none}
-.q-year{margin-top:14px;font-size:14px;display:flex;justify-content:space-between;gap:10px;color:#dfe5dc}.q-year b{color:#F6F1E7;font-variant-numeric:tabular-nums}
-.q-print{width:100%;margin-top:18px;background:#F2B33D;color:#13261D}
-.q-note{margin:12px 0 0;font-size:12px;color:#a8b3a9}
-.q-bar{display:none}
-.q-date{display:none}
-@media(max-width:900px){.q-wrap{grid-template-columns:1fr}.q-items{grid-template-columns:1fr}.q-sum{position:static}
-.q-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#13261D;color:#F6F1E7;border-radius:18px;padding:12px 16px;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .4s;text-decoration:none}
-.q-bar.hide{transform:translateY(130%);opacity:0;pointer-events:none}.q-bar b{color:#F2B33D;font-variant-numeric:tabular-nums}.q-bar small{display:block;font-size:12px;color:#a8b3a9}.q-bar span:last-child{font-weight:800;font-size:14px;white-space:nowrap}
-.q-promise{font-size:15px}}
-@media print{@page{margin:14mm}body{background:#fff}main{padding:0;width:auto}main>:not(#pricing){display:none!important}
-.q{margin:0}.q-qty button,.q-top,.q-print,.q-bar,.q-clear,.q-card:not(:has(input:checked)),.q-group:not(:has(input:checked)),.q-promise span{display:none!important}
-.q-date{display:block;color:#57534a;margin:0 0 14px}.q-promise{box-shadow:none;border:1.5px solid #13261D;background:#fff}
-.q-wrap{display:block}.q-items{grid-template-columns:1fr 1fr}.q-card{box-shadow:none;border:1px solid #ccc!important;background:#fff!important;break-inside:avoid;transform:none!important}
-.q-sum{position:static;background:#fff;color:#16160f;border:1.5px solid #13261D;box-shadow:none;margin-top:18px;break-inside:avoid}.q-sum>small,.q-tot small,.q-note,.q-lines li span:last-child,.q-extra,.q-year{color:#333}.q-tot strong,.q-lines .q-off span:last-child{color:#13261D}.q-tot div{background:#f3f1ea}.q-lines{border-color:#ccc}
+.pl{margin-top:80px;scroll-margin-top:24px}.pl>h2{font:italic 500 clamp(40px,5vw,56px)/1 Fraunces,serif;letter-spacing:-.03em;margin:0 0 8px;cursor:default;user-select:none}.pl>p{color:#57534a;margin:0 0 20px;max-width:64ch;font-size:17px}
+.pl-promise{display:flex;align-items:center;gap:14px;background:#F2B33D;color:#13261D;border-radius:20px;padding:16px 22px;margin:0 0 30px;font-weight:800;font-size:17px;box-shadow:0 18px 40px -26px rgba(120,80,0,.6)}.pl-promise span{flex:none;width:40px;height:40px;border-radius:50%;background:#13261D;color:#F2B33D;display:grid;place-items:center;font-size:20px}
+.pl-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.pl-plan{background:#fff;border-radius:28px;padding:30px 30px 28px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 22px 48px -28px rgba(0,0,0,.35);animation:in .9s calc(var(--d)*.12s) cubic-bezier(.22,1,.36,1) backwards}
+.pl-plan.dark{background:#13261D;color:#F6F1E7}
+.pl-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:#EEF3EC;color:#1E4D3A}.dark .pl-tag{background:#F2B33D;color:#13261D}
+.pl-plan h3{font:italic 500 38px/1.05 Fraunces,serif;letter-spacing:-.02em;margin:14px 0 6px}.pl-plan>p{margin:0;color:#57534a;font-size:15.5px}.dark>p{color:#c9d3c8}
+.pl-price{margin:20px 0 6px;padding:16px 18px;border-radius:18px;background:#F4F1EA;display:grid;gap:4px}.dark .pl-price{background:rgba(246,241,231,.08)}
+.pl-price small{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a8475}.dark .pl-price small{color:#a8b3a9}
+.pl-slot{font:italic 500 30px/1.15 Fraunces,serif;color:#1E4D3A;letter-spacing:-.01em}.dark .pl-slot{color:#F2B33D}
+.pl-slot.none{font:600 15px/1.4 Manrope,sans-serif;color:#7a7466;letter-spacing:0}.dark .pl-slot.none{color:#a8b3a9}
+.pl-slot.sm{font-size:18px;font-family:Manrope,sans-serif;font-style:normal;font-weight:800}
+.pl-h{margin:22px 0 10px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7a7466}.dark .pl-h{color:#a8b3a9}
+.pl-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pl-list li{width:auto;height:auto;border-radius:0;box-shadow:none;display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px;line-height:1.45;color:#33312a}.dark .pl-list li{color:#e6ebe3}
+.pl-list li::before{content:"";width:20px;height:20px;margin-top:1px;border-radius:50%;background:#1E4D3A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23F6F1E7' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center/12px no-repeat}
+.dark .pl-list li::before{background-color:#F2B33D;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2313261D' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E")}
+.pl-plus{margin:20px 0 0;font-weight:800;color:#F2B33D;font-size:15px}
+.pl-sub{margin-top:40px}.pl-sub h3{font:italic 500 30px/1 Fraunces,serif;letter-spacing:-.02em;margin:0 0 4px}.pl-sub>p{margin:0 0 16px;color:#57534a}
+.pl-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pl-x{background:#fff;border-radius:22px;padding:20px 22px;display:grid;gap:6px;align-content:start;box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 32px -22px rgba(0,0,0,.3)}
+.pl-x b{font-size:17px}.pl-x p{margin:0;color:#57534a;font-size:14.5px}.pl-x .pl-slot{font-size:20px}.pl-x .pl-slot.none{font-size:13.5px}
+.pl-badge{justify-self:start;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#F2B33D;color:#13261D}.pl-badge.opt{background:#EEF3EC;color:#1E4D3A}
+.pl-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:30px;color:#57534a;font-size:14.5px}
+.pl-btn{font:800 15px Manrope,sans-serif;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;background:#1E4D3A;color:#F6F1E7;transition:transform .3s cubic-bezier(.22,1,.36,1)}.pl-btn:hover{transform:translateY(-2px)}.pl-btn:focus-visible{outline:3px solid #F2B33D;outline-offset:3px}
+.pl-in{font:inherit;width:100%;border:2px dashed #F2B33D;border-radius:10px;padding:6px 10px;background:#fffdf6;color:#13261D}
+.pl-edit{position:fixed;right:16px;bottom:16px;z-index:30;width:min(340px,calc(100vw - 32px));background:#13261D;color:#F6F1E7;border-radius:20px;padding:16px 18px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);display:grid;gap:10px;font-size:14px}
+.pl-edit[hidden]{display:none}.pl-edit b{font-size:15px}.pl-edit label{display:flex;gap:8px;align-items:center;cursor:pointer}.pl-edit p{margin:0;color:#a8b3a9;font-size:12.5px}
+.pl-edit div{display:flex;gap:8px}.pl-edit button{flex:1;font:800 13px Manrope,sans-serif;border:0;border-radius:999px;padding:10px;cursor:pointer;background:#F2B33D;color:#13261D}.pl-edit button+button{background:rgba(246,241,231,.12);color:#F6F1E7}
+@media(max-width:900px){.pl-plans,.pl-extras{grid-template-columns:1fr}.pl-plan{padding:24px 22px}.pl-promise{font-size:15px}}
+@media print{@page{margin:14mm}body{background:#fff}main{padding:0;width:auto}main>:not(#plans){display:none!important}.pl{margin:0}.pl-btn,.pl-edit{display:none!important}
+.pl-plan,.pl-x{box-shadow:none;border:1px solid #ccc;break-inside:avoid}.pl-plans{grid-template-columns:1fr 1fr}.pl-extras{grid-template-columns:repeat(3,1fr)}.pl-promise{box-shadow:none}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}}
 </style></head><body><main>
-<header><small>Brand and app prototypes · Bangalore</small><h1>prana</h1><p>Three brand directions for a premium neighbourhood supermarket, each shown as a working online store. Fresh, natural and premium, with simple design and everyday prices. Open any direction, then use Log out at the top to switch between Shopper, Employee and Admin. <a href="#pricing" style="color:#1E4D3A;font-weight:800">See pricing and build your package ↓</a></p></header>
+<header><small>Brand and app prototypes · Bangalore</small><h1>prana</h1><p>Three brand directions for a premium neighbourhood supermarket, each shown as a working online store. Fresh, natural and premium, with simple design and everyday prices. Open any direction, then use Log out at the top to switch between Shopper, Employee and Admin. <a href="#plans" style="color:#1E4D3A;font-weight:800">See the plans ↓</a></p></header>
 <section class="g"><a class="c" href="prototypes/leaf/" style="--a:#1E4D3A;--b:#F2B33D;--p:#F6F1E7;--i:#13261D;--d:0">
 <div class="art"><span class="wm" style="font-family:'Fraunces',serif;font-weight:500;font-style:italic">prana</span><i></i><i></i></div>
 <div class="tx"><small>Direction 1</small><b>Prana Leaf</b><p>Curry-leaf green, turmeric and rice paper. Calm, natural and quietly premium: the neighbourhood store that feels like a garden.</p><ul><li style="background:#1E4D3A"></li><li style="background:#F2B33D"></li><li style="background:#F6F1E7"></li><li style="background:#13261D"></li></ul><em>Open the prototype →</em></div></a><a class="c" href="prototypes/clay/" style="--a:#C4532F;--b:#6F8F72;--p:#F3EDE3;--i:#2A1D17;--d:1">
@@ -146,43 +79,77 @@ footer{margin-top:40px;font-size:13px;color:#8a8475}
 <div class="art sm"><span class="wm" style="font-weight:800">Pinky Fresh</span><i></i><i></i></div>
 <div class="tx"><small>Round 1</small><b>Pinky Fresh</b><p>Hot pink and lime, loud and playful.</p><ul><li style="background:#ff2e7e"></li><li style="background:#c6ff3d"></li><li style="background:#1b0a2a"></li><li style="background:#ffffff"></li></ul><em>Open the prototype →</em></div></a></div></section>
 <section class="how"><div><b>Shopper</b>Browse deals and categories, filter the full range, open a product, add to cart, apply FRESH10 and check out.</div><div><b>Employee</b>Receive deliveries into the warehouse, move stock to the shelves, then pick, pack and dispatch the orders.</div><div><b>Admin</b>Track sales, stock and expiry, change prices and see the whole team.</div></section>
-<section class="q" id="pricing"><h2>Build your package</h2><p>Tick what you need and the price updates as you go. Start with the app, then add only the extras that suit your store. Everything here can be added later too.</p>
-<p class="q-date" id="qDate"></p>
-<div class="q-promise"><span>₹</span>Got a lower quote from another developer? We’ll quote 30% below it.</div>
-<div class="q-wrap"><div><div class="q-top"><button class="q-btn q-pack" id="qPack" type="button">Tick the complete package<small id="qPackOff"></small></button><button class="q-btn q-clear" id="qClear" type="button">Clear all</button></div><div id="qGroups"></div></div>
-<aside class="q-sum" id="qSum" aria-live="polite"><h3>Your quote</h3><small>Prices in Indian rupees</small><ul class="q-lines" id="qLines"></ul>
-<div class="q-tot"><div><small>Pay once</small><strong id="qOnce">₹0</strong></div><div><small>Every month</small><strong id="qMonth">₹0</strong></div></div>
-<div class="q-extra" id="qExtra"></div>
-<div class="q-year"><span>Your first year, all in</span><b id="qYear">₹0</b></div>
-<button class="q-btn q-print" type="button" onclick="window.print()">Print or save this quote</button>
-<p class="q-note">“First year” adds the one-time cost, 12 months of monthly fees and yearly fees. It doesn’t include the 3% on orders.</p></aside></div>
-<a class="q-bar hide" id="qBar" href="#qSum"><span><small>Pay once · Every month</small><b id="qBarOnce">₹0</b> · <b id="qBarMonth">₹0</b></span><span>See quote ↓</span></a>
+<section class="pl" id="plans"><h2 id="plTitle">Plans for Prana</h2><p>Two ways to get your store online. Start simple and own the app, or let Prana work for you every month with smart stock, smart offers and marketing built in.</p>
+<div class="pl-promise"><span>₹</span>Got a lower quote from another developer? We’ll go 20% below it.</div>
+<div class="pl-plans">
+<article class="pl-plan" style="--d:0"><span class="pl-tag">Build once</span><h3>Prana Essential</h3><p>A complete online store that you own and run yourself. Simple, fast and easy for your team.</p>
+<div class="pl-price"><small>One-time build</small><span class="pl-slot" data-k="essential"></span></div>
+<div class="pl-h">What you get</div><ul class="pl-list">
+<li>Three logins: owner (admin), staff and shopper</li>
+<li>Online store with categories, search and filters</li>
+<li>Shoppers order online and get home delivery</li>
+<li>Order tracking for shoppers, from packed to delivered</li>
+<li>Add products, photos and prices yourself</li>
+<li>Update stock and prices by hand, any time</li>
+<li>Staff screens to receive stock, shelve it, then pick, pack and dispatch orders</li>
+<li>Simple dashboard for sales, orders and stock</li>
+<li>Works on phones, tablets and computers</li></ul>
+<div class="pl-h">Our support</div><ul class="pl-list">
+<li><span><span class="pl-slot sm" data-k="support" data-def="3 to 5 months"></span> of support included</span></li>
+<li>Updates and fixes during that time</li>
+<li>We train you and your staff until everyone is comfortable</li></ul></article>
+<article class="pl-plan dark" style="--d:1"><span class="pl-tag">Grows every month</span><h3>Prana Growth</h3><p>Everything in Essential, plus smart tools that run the busy work and help the store sell more.</p>
+<div class="pl-price"><small>Monthly subscription</small><span class="pl-slot" data-k="growth"></span><span class="pl-slot sm" data-k="growthPct" data-pre="+ "></span></div>
+<p class="pl-plus">Everything in Essential, plus:</p>
+<div class="pl-h">Smart stock</div><ul class="pl-list">
+<li>Scan a supplier’s bill and new stock and prices are added to the app automatically</li>
+<li>Alerts for near-expiry items and empty shelves</li>
+<li>Restock suggestions based on what shoppers are buying</li>
+<li>Fast-moving and slow-moving products at a glance</li>
+<li>Barcode scanning for staff, and purchase orders to suppliers with GST invoices</li></ul>
+<div class="pl-h">Smart selling</div><ul class="pl-list">
+<li>Smart pricing: suggested price changes for festivals, demand and near-expiry stock, with the same price for every shopper</li>
+<li>Festival offers on the products you choose</li>
+<li>Products curated for you, with a fresh home page every month</li>
+<li>Personal suggestions for each shopper based on what they buy</li></ul>
+<div class="pl-h">Know your business</div><ul class="pl-list">
+<li>Profit dashboard: what you earned by day, product and category</li>
+<li>Daily overview: pending tasks, what to order and what is running low</li>
+<li>Ready for more branches and franchises, with one stock view across stores</li></ul>
+<div class="pl-h">Marketing and rewards</div><ul class="pl-list">
+<li>Orders and order updates on WhatsApp Business</li>
+<li>Instagram ads and digital marketing for the store</li>
+<li>Loyalty vouchers that bring shoppers back after every order</li>
+<li>Referral discounts when shoppers invite friends</li>
+<li>Optional ad rewards: shoppers can choose to watch a few short ads for ₹20 to ₹30 off</li></ul></article></div>
+<div class="pl-sub"><h3>Needed with both plans</h3><p>Every online store needs these, and they are billed separately.</p><div class="pl-extras">
+<div class="pl-x"><span class="pl-badge">Required</span><b>Domain name</b><p>Your own web address, like yourstore.in. Renewed every year.</p><span class="pl-slot" data-k="domain"></span></div>
+<div class="pl-x"><span class="pl-badge">Required</span><b>Cloud hosting</b><p>Secure servers that keep the store online, fast and backed up.</p><span class="pl-slot" data-k="hosting"></span></div></div></div>
+<div class="pl-sub"><h3>Optional extras</h3><p>Add any of these whenever you need them.</p><div class="pl-extras">
+<div class="pl-x"><span class="pl-badge opt">Optional</span><b>Brand identity</b><p>Logo, colours, product label designs and a short brand guide for signboards, bags and social media.</p><span class="pl-slot" data-k="brand"></span></div>
+<div class="pl-x"><span class="pl-badge opt">Optional</span><b>Maintenance and support</b><p>Ongoing fixes, small changes, updates and backups after the included support period.</p><span class="pl-slot" data-k="care"></span></div>
+<div class="pl-x"><span class="pl-badge opt">Optional</span><b>Growth consultancy</b><p>Each month: offer ideas, campaign plans and a review of what is selling and what is not.</p><span class="pl-slot" data-k="consult"></span></div></div></div>
+<div class="pl-foot"><span id="plNote"></span><button class="pl-btn" type="button" onclick="window.print()">Print or save these plans</button></div>
+<div class="pl-edit" id="plEdit" hidden><b>Your prices</b><p>Type a price in any dashed box. Prices are kept only in this browser and are not part of the page, so nobody else sees them.</p>
+<label><input type="checkbox" id="plShow"> Show prices on the page</label><div><button type="button" id="plDone">Done</button><button type="button" id="plClear">Clear prices</button></div></div>
 </section>
 <script>
-(()=>{const P=PRANA_PRICES,$=id=>document.getElementById(id),inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-const all={},sel=new Set(['app']),pick=P.groups.flatMap(g=>g.pickOne?g.items.map(i=>i.id):[]);
-const qty={};const mOf=i=>(i.month||0)+(i.qty?i.qty.month*qty[i.id]:0);
-const priceText=(i,sum)=>{const p=[];if(i.once)p.push(inr(i.once)+' once');if(i.month)p.push(inr(i.month)+' a month');if(i.qty)p.push(sum?inr(i.qty.month*qty[i.id])+' a month':inr(i.qty.month)+' a month per '+i.qty.unit);if(i.year)p.push(inr(i.year)+' a year');if(i.perOrder)p.push(i.perOrder+'% per online order');if(!i.once&&i.perOrder)p.unshift('₹0 upfront');return p.join(' + ')};
-const tick='<svg viewBox="0 0 16 16" fill="none" stroke="#F6F1E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
-$('qGroups').innerHTML=P.groups.map(g=>`<div class="q-group"><h3>${g.title}${g.note?`<i>${g.note}</i>`:''}</h3><div class="q-items">${g.items.map(i=>{all[i.id]=i;return `<label class="q-card${g.pickOne?' pick':''}"><input type="checkbox" value="${i.id}"><span class="q-tick">${tick}</span><b>${i.name}</b><span class="q-price">${priceText(i)}</span><p>${i.desc}</p>${i.fine?`<p class="q-fine">${i.fine}</p>`:''}${i.qty?`<span class="q-qty" data-id="${i.id}">${i.qty.label}<button type="button" data-d="-1" aria-label="Fewer">−</button><output>${qty[i.id]=i.qty.start}</output><button type="button" data-d="1" aria-label="More">+</button></span>`:''}</label>`}).join('')}</div></div>`).join('');
-const boxes=[...document.querySelectorAll('#qGroups input')];
-const tween=(el,to)=>{const from=el._v||0;el._v=to;if(from===to){el.textContent=inr(to);return}let t0=null;const d=600;cancelAnimationFrame(el._r);const step=t=>{if(t0===null)t0=t;const k=Math.max(0,Math.min(1,(t-t0)/d)),e=1-Math.pow(1-k,3);el.textContent=inr(from+(to-from)*e);if(k<1)el._r=requestAnimationFrame(step)};el._r=requestAnimationFrame(step)};
-const bundleOn=()=>sel.has('app')||sel.has('appShare')?P.bundle.filter(id=>id!=='app').every(id=>sel.has(id)):false;
-function render(){boxes.forEach(b=>b.checked=sel.has(b.value));let once=0,month=0,year=0,per=0;const lines=[];
-for(const g of P.groups)for(const i of g.items)if(sel.has(i.id)){once+=i.once||0;month+=mOf(i);year+=i.year||0;per+=i.perOrder||0;lines.push(`<li><span>${i.name}${i.qty?` (${qty[i.id]} ${i.qty.unit}${qty[i.id]>1?'es':''})`:''}</span><span>${priceText(i,1)}</span></li>`)}
-let off=0;if(bundleOn()&&once){off=Math.round(once*P.bundleDiscount);once-=off;lines.push(`<li class="q-off"><span>Complete package discount (${P.bundleDiscount*100}% off one-time)</span><span>−${inr(off)}</span></li>`)}
-$('qLines').innerHTML=lines.join('')||'<li class="q-empty">Tick an option to start your quote.</li>';
-tween($('qOnce'),once);tween($('qMonth'),month);tween($('qYear'),once+month*12+year);tween($('qBarOnce'),once);tween($('qBarMonth'),month);
-$('qExtra').innerHTML=(year?`<div>Plus ${inr(year)} every year for the domain</div>`:'')+(per?`<div>Plus ${per}% of each online order</div>`:'');
-const full=P.bundle.reduce((s,id)=>s+(all[id].once||0),0);$('qPackOff').textContent=`· save ${inr(full*P.bundleDiscount)}`}
-boxes.forEach(b=>b.addEventListener('change',()=>{const id=b.value;if(b.checked){sel.add(id);if(pick.includes(id))pick.forEach(o=>o!==id&&sel.delete(o))}else sel.delete(id);render()}));
-document.querySelectorAll('.q-qty button').forEach(btn=>btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const w=btn.parentNode,id=w.dataset.id,q=all[id].qty;qty[id]=Math.max(q.min,Math.min(q.max,qty[id]+ +btn.dataset.d));w.querySelector('output').textContent=qty[id];sel.add(id);render()}));
-$('qPack').onclick=()=>{const keepShare=sel.has('appShare');P.bundle.forEach(id=>sel.add(id));if(keepShare)sel.delete('app');render()};
-$('qClear').onclick=()=>{sel.clear();render()};
-$('qDate').textContent='Quote prepared on '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
-const bar=$('qBar'),sec=$('pricing'),sum=$('qSum');let inSec=false,sumVis=false;const upd=()=>bar.classList.toggle('hide',!inSec||sumVis);
-new IntersectionObserver(e=>{inSec=e[0].isIntersecting;upd()}).observe(sec);new IntersectionObserver(e=>{sumVis=e[0].isIntersecting;upd()},{threshold:.25}).observe(sum);
-render()})();
+(()=>{const KEY='prana-plan-prices',slots=[...document.querySelectorAll('.pl-slot')],$=id=>document.getElementById(id);
+let st;try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}st.v=st.v||{};let edit=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+function render(){let any=false;for(const s of slots){const k=s.dataset.k,v=(st.v[k]||'').trim(),def=s.dataset.def||'',sm=s.classList.contains('sm');
+if(edit){s.classList.remove('none');s.innerHTML='';const i=document.createElement('input');i.className='pl-in';i.value=st.v[k]||'';i.placeholder=def||'Type the price';i.oninput=()=>{st.v[k]=i.value;save()};s.append(i);continue}
+if(v&&st.show){any=true;s.classList.remove('none');s.textContent=(s.dataset.pre||'')+v}
+else if(def){s.classList.remove('none');s.textContent=v||def}
+else if(sm){s.textContent='';s.classList.add('none')}
+else{s.classList.add('none');s.textContent='Shared on our call'}}
+$('plNote').textContent=any?'Prices in Indian rupees.':'Prices are shared on our call, based on what your store needs.';
+$('plEdit').hidden=!edit;$('plShow').checked=!!st.show}
+const toggle=()=>{edit=!edit;render()};
+document.addEventListener('keydown',e=>{if(e.shiftKey&&(e.key==='P'||e.key==='p')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();toggle()}});
+let taps=[];$('plTitle').addEventListener('click',()=>{const t=Date.now();taps=taps.filter(x=>t-x<1500);taps.push(t);if(taps.length>=5){taps=[];toggle()}});
+$('plShow').onchange=e=>{st.show=e.target.checked;save()};$('plDone').onclick=()=>{edit=false;render()};
+$('plClear').onclick=()=>{st={v:{},show:false};save();render()};render()})();
 </script>
 <footer>Front-end demo for presentation. Data is kept in your own browser, and each prototype has a reset in the account menu.</footer>
 </main></body></html>
